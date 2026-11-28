@@ -13,7 +13,7 @@ security problems as described in [SECURITY.md](SECURITY.md), not in an issue.
 
 ## Platform
 
-Brook supports Linux x86-64 with NVIDIA GPUs of compute capability 8.0 or newer. Building it
+Brook supports Linux x86-64 and aarch64 with NVIDIA GPUs of compute capability 8.0 or newer. Building it
 needs a CUDA toolkit 12.3 or newer. Windows is untested, and there are no macOS wheels.
 
 ## Build and test

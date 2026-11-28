@@ -2,10 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Giorgio Angelotti
 #
-# Build Brook's release sdist and manylinux_2_28 x86-64 wheels. .github/workflows/release.yml runs
-# this script, so the release files come from exactly these steps. It runs inside
-# quay.io/pypa/manylinux_2_28_x86_64@sha256:531d7aa844bbb0c131d4ab011d3db741c4abc8d498cd5ccc86121046f62303b4
-# and needs no GPU.
+# Build Brook's release sdist and manylinux_2_28 wheels for x86-64 and aarch64 (Arm64 machines with
+# NVIDIA GPUs; the aarch64 wheels were tested on a DGX Spark). .github/workflows/release.yml
+# runs this script, so the release files come from exactly these steps. It runs inside the
+# manylinux_2_28 image of the machine's architecture, and needs no GPU:
+#   quay.io/pypa/manylinux_2_28_x86_64@sha256:531d7aa844bbb0c131d4ab011d3db741c4abc8d498cd5ccc86121046f62303b4
+#   quay.io/pypa/manylinux_2_28_aarch64@sha256:bbb43f784ce78a454a9e3351b862a12e7ad5c30972e8aeba092da678918bbba9
+# Both are the 2026.09.14-1 tag. Wheels are built natively: an aarch64 wheel comes from an aarch64
+# machine, not from emulation.
 #
 #   tools/build_manylinux.sh sdist                  # the renamed sdist, into $OUT
 #   tools/build_manylinux.sh wheel <sdist.tar.gz>   # one repaired wheel per CPython, from that sdist
@@ -34,6 +38,7 @@
 #   docker run --rm -v "$PWD:/io" -w /io -e CI_REQUIREMENTS=build/ci.txt -e CUDA_ARCHS=89-real \
 #     quay.io/pypa/manylinux_2_28_x86_64@sha256:531d7aa844bbb0c131d4ab011d3db741c4abc8d498cd5ccc86121046f62303b4 \
 #     tools/build_manylinux.sh all
+# On an aarch64 machine, use the aarch64 image above instead.
 set -euo pipefail
 
 MODE=${1:?usage: build_manylinux.sh sdist | wheel <sdist.tar.gz> | all}
@@ -59,7 +64,19 @@ if [ "$DIST" != "brook-cu$MAJOR" ]; then
   exit 2
 fi
 
-# Exact package versions from NVIDIA's rhel8 repository (the CUDA 12.8.1 and 13.0.2 releases).
+# The machine's architecture picks NVIDIA's repository, the toolkit's target directory, the ccache
+# build and the wheel tag. NVIDIA's Arm64 server repository is called sbsa.
+ARCH=$(uname -m)
+case "$ARCH" in
+  x86_64)  CUDA_REPO_ARCH=x86_64 CUDA_TARGET=x86_64-linux
+           CCACHE_SHA256=09e0547a0c3b250a76675c33130366f1399f3580842fb360c052520d56214ead ;;
+  aarch64) CUDA_REPO_ARCH=sbsa CUDA_TARGET=sbsa-linux
+           CCACHE_SHA256=bff0e0c19165db8627c85c36b0885b3b180659eda67a028298d26565aad52f56 ;;
+  *) echo "no manylinux build for $ARCH" >&2; exit 2 ;;
+esac
+
+# Exact package versions from NVIDIA's rhel8 repository (the CUDA 12.8.1 and 13.0.2 releases). The
+# x86_64 and sbsa repositories carry the same versions.
 cuda_rpms() {
   case "$CUDA" in
     12.8) echo cuda-nvcc-12-8-12.8.93-1 cuda-cudart-devel-12-8-12.8.90-1 cuda-cccl-12-8-12.8.90-1 \
@@ -70,11 +87,11 @@ cuda_rpms() {
   esac
 }
 
-# ccache's static x86-64 build from its GitHub release, checked against the release's sha256.
+# ccache's static build for this architecture from its GitHub release, checked against the
+# release's sha256 (set above).
 CCACHE_VERSION=4.13.6
-CCACHE_SHA256=09e0547a0c3b250a76675c33130366f1399f3580842fb360c052520d56214ead
 install_ccache() {
-  local name=ccache-$CCACHE_VERSION-linux-x86_64-musl-static
+  local name=ccache-$CCACHE_VERSION-linux-$ARCH-musl-static
   curl -fsSL --retry 3 -o "$WORK/$name.tar.gz" \
     "https://github.com/ccache/ccache/releases/download/v$CCACHE_VERSION/$name.tar.gz"
   echo "$CCACHE_SHA256  $WORK/$name.tar.gz" | sha256sum --check --strict -
@@ -123,12 +140,12 @@ install_cuda() {
   local rpms toolkit maxgcc
   rpms=$(cuda_rpms)
   toolkit=/usr/local/cuda-$CUDA
-  dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel8/x86_64/cuda-rhel8.repo
+  dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel8/$CUDA_REPO_ARCH/cuda-rhel8.repo
   # shellcheck disable=SC2086
   dnf install -y -q $rpms
   rpm -qa 'cuda-*' | sort
   export PATH=$toolkit/bin:$PATH CUDACXX=$toolkit/bin/nvcc CUDAToolkit_ROOT=$toolkit
-  maxgcc=$(grep -oE '__GNUC__ > [0-9]+' "$toolkit/targets/x86_64-linux/include/crt/host_config.h" | head -1 | awk '{print $3}')
+  maxgcc=$(grep -oE '__GNUC__ > [0-9]+' "$toolkit/targets/$CUDA_TARGET/include/crt/host_config.h" | head -1 | awk '{print $3}')
   if [ "$(gcc -dumpversion | cut -d. -f1)" -gt "$maxgcc" ]; then
     echo "== nvcc $CUDA accepts gcc <= $maxgcc: installing gcc-toolset-$maxgcc"
     dnf install -y -q "gcc-toolset-$maxgcc-gcc-c++"
@@ -169,7 +186,7 @@ build_wheels() {
     "$CCACHE" --show-stats
     # libcuda.so.1 (the driver) is loaded by the CUDA runtime at run time; --exclude only guards
     # against grafting it. The bundled runtime is left as it is.
-    auditwheel repair --plat manylinux_2_28_x86_64 --exclude libcuda.so.1 -w "$WORK/repaired-$py" "$raw"/*.whl
+    auditwheel repair --plat manylinux_2_28_$ARCH --exclude libcuda.so.1 -w "$WORK/repaired-$py" "$raw"/*.whl
     wheel=$(echo "$WORK/repaired-$py"/*.whl)
     auditwheel show "$wheel"
     "$WORK/frontend-$py/bin/twine" check --strict "$sdist" "$wheel"
