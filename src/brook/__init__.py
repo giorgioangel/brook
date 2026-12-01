@@ -3,7 +3,7 @@
 """Brook: TEASAR skeletonization of 3D label volumes on NVIDIA GPUs."""
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 DEFAULT_TEASAR_PARAMS = {
     "scale": 1.5,

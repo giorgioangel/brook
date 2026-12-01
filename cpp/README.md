@@ -15,7 +15,7 @@ ctest --test-dir build/sdk --output-on-failure
 cmake --install build/sdk --prefix /your/install/prefix --component SDK
 ```
 
-Brook supports Linux x86-64 and needs an NVIDIA GPU of compute capability 8.0 or newer
+Brook supports Linux x86-64 and aarch64 and needs an NVIDIA GPU of compute capability 8.0 or newer
 (Ampere or later); it is tested on an NVIDIA RTX 4090 (`sm_89`) and an NVIDIA H100
 (`sm_90`). There are no macOS builds, and Windows is untested.
 
