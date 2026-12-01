@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.24)
 if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES AND "$ENV{CUDAARCHS}" STREQUAL "")
   set(CMAKE_CUDA_ARCHITECTURES native CACHE STRING "CUDA target architectures")
 endif()
-project(Brook VERSION 0.1.0 LANGUAGES C CXX CUDA)
+project(Brook VERSION 0.1.1 LANGUAGES C CXX CUDA)
 
 if(CMAKE_CUDA_COMPILER_VERSION VERSION_LESS 12.3)
   message(FATAL_ERROR "Brook requires CUDA Toolkit 12.3 or newer")

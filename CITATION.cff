@@ -8,14 +8,14 @@ abstract: >-
   kimimaro.skeletonize: it takes the same arguments and returns osteoid.Skeleton objects.
   Connected components, distance transforms, path tracing and, when memory allows,
   skeleton assembly run on the GPU, for many objects at once and for batches of volumes.
-  Brook is a C++17/CUDA library with Python, C and C++ interfaces, for Linux x86-64 and
+  Brook is a C++17/CUDA library with Python, C and C++ interfaces, for Linux x86-64 and aarch64 with
   NVIDIA GPUs of compute capability 8.0 or newer.
 authors:
   - family-names: Angelotti
     given-names: Giorgio
     orcid: "https://orcid.org/0000-0002-1878-5833"
-version: 0.1.0
-date-released: "2026-09-24"
+version: 0.1.1
+date-released: "2026-12-01"
 license: GPL-3.0-only
 repository-code: "https://github.com/giorgioangel/brook"
 url: "https://giorgioangel.github.io/brook/"

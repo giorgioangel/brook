@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/giorgioangel/brook/v0.1.0/site/assets/favicon.svg" width="88" alt="Brook logo">
+  <img src="https://raw.githubusercontent.com/giorgioangel/brook/v0.1.1/site/assets/favicon.svg" width="88" alt="Brook logo">
 </p>
 
 <h1 align="center">Brook</h1>
@@ -12,7 +12,7 @@
   <a href="https://github.com/giorgioangel/brook/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/giorgioangel/brook"></a>
   <a href="https://github.com/giorgioangel/brook/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/giorgioangel/brook/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://doi.org/10.5281/zenodo.22947047"><img alt="DOI 10.5281/zenodo.22947047" src="https://zenodo.org/badge/DOI/10.5281/zenodo.22947047.svg"></a>
-  <a href="https://github.com/giorgioangel/brook/blob/v0.1.0/LICENSE"><img alt="License: GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-blue"></a>
+  <a href="https://github.com/giorgioangel/brook/blob/v0.1.1/LICENSE"><img alt="License: GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-blue"></a>
   <img alt="CUDA 12.3+" src="https://img.shields.io/badge/CUDA-12.3%2B-76B900?logo=nvidia&amp;logoColor=white">
   <img alt="Platform: Linux x86-64 and aarch64" src="https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20aarch64-lightgrey?logo=linux&amp;logoColor=white">
   <img alt="NVIDIA GPU: compute capability 8.0+ (Ampere or newer)" src="https://img.shields.io/badge/NVIDIA%20GPU-CC%208.0%2B%20(Ampere%20or%20newer)-76B900?logo=nvidia&amp;logoColor=white">
@@ -20,17 +20,17 @@
 
 <p align="center">
   <a href="https://giorgioangel.github.io/brook/">Website</a> ·
-  <a href="https://github.com/giorgioangel/brook/blob/v0.1.0/docs/USAGE.md">User guide</a> ·
+  <a href="https://github.com/giorgioangel/brook/blob/v0.1.1/docs/USAGE.md">User guide</a> ·
   <a href="https://giorgioangel.github.io/brook/evidence.html">Benchmarks</a> ·
-  <a href="https://github.com/giorgioangel/brook/blob/v0.1.0/cpp/README.md">C/C++ SDK</a> ·
-  <a href="https://github.com/giorgioangel/brook/blob/v0.1.0/CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/giorgioangel/brook/blob/v0.1.1/cpp/README.md">C/C++ SDK</a> ·
+  <a href="https://github.com/giorgioangel/brook/blob/v0.1.1/CHANGELOG.md">Changelog</a>
 </p>
 
 > [!IMPORTANT]
 > Brook is now the GPU backend for [Seung Lab's Kimimaro 5.9.0](https://github.com/seung-lab/kimimaro) (Princeton Neuroscience Institute)!
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/giorgioangel/brook/v0.1.0/site/assets/figures/hero-D.svg" width="760" alt="TEASAR on CPU cores traces one path of one object at a time. On the NVIDIA GPU, Brook traces the next path of many objects at once, in a loop that runs as one CUDA graph; each path stops at first contact with the skeleton, and long objects draft several paths in parallel.">
+  <img src="https://raw.githubusercontent.com/giorgioangel/brook/v0.1.1/site/assets/figures/hero-D.svg" width="760" alt="TEASAR on CPU cores traces one path of one object at a time. On the NVIDIA GPU, Brook traces the next path of many objects at once, in a loop that runs as one CUDA graph; each path stops at first contact with the skeleton, and long objects draft several paths in parallel.">
   <br>
   <sub>Schematic, not to scale.</sub>
 </p>
@@ -57,7 +57,7 @@ python -m pip install brook-cu12
 
 Wheels cover Python 3.12 to 3.14 on Linux x86-64 and aarch64 and include the CUDA runtime, so you need
 only an NVIDIA GPU and driver ([Requirements](#requirements)). For anything else,
-[build from source](https://github.com/giorgioangel/brook/blob/v0.1.0/docs/USAGE.md#build-from-source).
+[build from source](https://github.com/giorgioangel/brook/blob/v0.1.1/docs/USAGE.md#build-from-source).
 
 Install one Brook package per environment; the import name is `brook`.
 
@@ -88,8 +88,8 @@ result = brook.skeletonize_batch(volumes, anisotropy=(4, 4, 4))  # results stay 
 first = result[0].to_skeletons()  # sample 0 as {label: osteoid.Skeleton}
 ```
 
-[`examples/quickstart.py`](https://github.com/giorgioangel/brook/blob/v0.1.0/examples/quickstart.py)
-runs without a data file. The [user guide](https://github.com/giorgioangel/brook/blob/v0.1.0/docs/USAGE.md)
+[`examples/quickstart.py`](https://github.com/giorgioangel/brook/blob/v0.1.1/examples/quickstart.py)
+runs without a data file. The [user guide](https://github.com/giorgioangel/brook/blob/v0.1.1/docs/USAGE.md)
 covers TEASAR options, GPU input and output, batches, PyTorch, large volumes, Igneous and
 environment variables.
 
@@ -105,7 +105,7 @@ environment variables.
 - **Large volumes:** streaming through GPU memory, or overlapping chunks on one or more GPUs.
 - **Igneous (experimental):** an integration that runs existing Igneous `SkeletonTask`s on Brook.
 - **C and C++:** a CUDA/C++17 library with C and C++ headers, a CMake package and pkg-config
-  ([SDK](https://github.com/giorgioangel/brook/blob/v0.1.0/docs/USAGE.md#c-and-c)).
+  ([SDK](https://github.com/giorgioangel/brook/blob/v0.1.1/docs/USAGE.md#c-and-c)).
 
 ## Performance
 
@@ -125,7 +125,7 @@ Kimimaro and 3.115 s in Brook, 133.3× (medians of three complete calls after on
 Speed depends on object shapes, parameters, memory mode and the GPU. These runs use the
 in-core path; streaming needs less GPU memory and was not benchmarked.
 [Full benchmarks](https://giorgioangel.github.io/brook/evidence.html) ·
-[how to reproduce](https://github.com/giorgioangel/brook/blob/v0.1.0/examples/benchmark.py)
+[how to reproduce](https://github.com/giorgioangel/brook/blob/4ff20298e4384ddae2123ec7dcbe697b54bec13a/examples/benchmark.py)
 
 ## Kimimaro compatibility
 
@@ -151,7 +151,7 @@ geometry is close but not identical, mainly for two reasons:
 
 `parallel` is accepted and ignored; `brook.GpuPool` uses several GPUs. Details, including
 `fill_holes`, `fix_avocados` and voxel graphs:
-[user guide](https://github.com/giorgioangel/brook/blob/v0.1.0/docs/USAGE.md#differences-from-kimimaro).
+[user guide](https://github.com/giorgioangel/brook/blob/v0.1.1/docs/USAGE.md#differences-from-kimimaro).
 
 ## Requirements
 
@@ -166,18 +166,18 @@ geometry is close but not identical, mainly for two reasons:
 Before it first uses a GPU, Brook checks its compute capability, the driver version and
 whether the build has GPU code the driver can load; on an unsupported setup it raises
 `brook.device.CudaError` that names the problem and the fix
-([startup check](https://github.com/giorgioangel/brook/blob/v0.1.0/docs/USAGE.md#startup-check)).
+([startup check](https://github.com/giorgioangel/brook/blob/v0.1.1/docs/USAGE.md#startup-check)).
 
 ## Citation
 
 If you use Brook in your work, please cite it (GitHub's "Cite this repository" button reads
-[CITATION.cff](https://github.com/giorgioangel/brook/blob/v0.1.0/CITATION.cff)):
+[CITATION.cff](https://github.com/giorgioangel/brook/blob/v0.1.1/CITATION.cff)):
 
 ```bibtex
 @software{brook,
   author = {Angelotti, Giorgio},
   title = {Brook: TEASAR skeletonization on NVIDIA GPUs},
-  version = {0.1.0},
+  version = {0.1.1},
   year = {2026},
   license = {GPL-3.0-only},
   url = {https://github.com/giorgioangel/brook},
@@ -204,11 +204,11 @@ Brook implements the TEASAR algorithm [1] as Kimimaro does [2]:
 
 Brook is authored by Giorgio Angelotti and licensed under GPL-3.0-only. Third-party
 components keep their own licenses; see
-[NOTICE](https://github.com/giorgioangel/brook/blob/v0.1.0/NOTICE). Wheels include NVIDIA's CUDA
+[NOTICE](https://github.com/giorgioangel/brook/blob/v0.1.1/NOTICE). Wheels include NVIDIA's CUDA
 runtime, which is licensed under the NVIDIA CUDA EULA
 (`brook/licenses/nvidia/CUDA-EULA.txt`), not the GPL.
 
 Report bugs and ask questions in the [issue tracker](https://github.com/giorgioangel/brook/issues).
-See [CONTRIBUTING.md](https://github.com/giorgioangel/brook/blob/v0.1.0/CONTRIBUTING.md) for
-contributions and [SECURITY.md](https://github.com/giorgioangel/brook/blob/v0.1.0/SECURITY.md) for
+See [CONTRIBUTING.md](https://github.com/giorgioangel/brook/blob/v0.1.1/CONTRIBUTING.md) for
+contributions and [SECURITY.md](https://github.com/giorgioangel/brook/blob/v0.1.1/SECURITY.md) for
 reporting security issues.

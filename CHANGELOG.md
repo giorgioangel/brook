@@ -3,12 +3,12 @@
 All notable changes to Brook are recorded here. The project follows
 [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 0.1.1 - 2026-12-01
 
-- Wheels for Linux aarch64 (manylinux_2_28), built natively on GitHub's Arm64 runners by the same
-  `tools/build_manylinux.sh` with NVIDIA's sbsa CUDA packages. The aarch64 wheels pass the full
-  test suite, GPU tests included, on an NVIDIA GB10 (DGX Spark, compute capability 12.1, driver
-  R580), which runs the `sm_120` machine code.
+- Wheels for Linux aarch64 (manylinux_2_28), built natively on GitHub's Arm64 runners with
+  `tools/build_manylinux.sh` and NVIDIA's SBSA CUDA packages. The PR validation wheels passed the
+  full test suite, including GPU tests, on an NVIDIA GB10 (DGX Spark, compute capability 12.1,
+  driver R580) using the `sm_120` machine code.
 
 ## 0.1.0 - 2026-09-24
 
