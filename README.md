@@ -14,7 +14,7 @@
   <a href="https://doi.org/10.5281/zenodo.22947047"><img alt="DOI 10.5281/zenodo.22947047" src="https://zenodo.org/badge/DOI/10.5281/zenodo.22947047.svg"></a>
   <a href="https://github.com/giorgioangel/brook/blob/v0.1.0/LICENSE"><img alt="License: GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-blue"></a>
   <img alt="CUDA 12.3+" src="https://img.shields.io/badge/CUDA-12.3%2B-76B900?logo=nvidia&amp;logoColor=white">
-  <img alt="Platform: Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-lightgrey?logo=linux&amp;logoColor=white">
+  <img alt="Platform: Linux x86-64 and aarch64" src="https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20aarch64-lightgrey?logo=linux&amp;logoColor=white">
   <img alt="NVIDIA GPU: compute capability 8.0+ (Ampere or newer)" src="https://img.shields.io/badge/NVIDIA%20GPU-CC%208.0%2B%20(Ampere%20or%20newer)-76B900?logo=nvidia&amp;logoColor=white">
 </p>
 
@@ -45,7 +45,7 @@ GPU. It is a C++17/CUDA library with Python, C and C++ interfaces.
 datasets, Brook on an NVIDIA RTX 4090 was 9.9× to 134× faster than Kimimaro 5.8.1 with 8
 workers on 8 cores ([Performance](#performance)).
 
-**Platform:** Linux x86-64; an NVIDIA GPU of compute capability 8.0 or newer (Ampere or
+**Platform:** Linux x86-64 or aarch64; an NVIDIA GPU of compute capability 8.0 or newer (Ampere or
 later); an NVIDIA driver that supports CUDA 12.3 or newer. There are no macOS wheels, and
 Windows is untested.
 
@@ -55,7 +55,7 @@ Windows is untested.
 python -m pip install brook-cu12
 ```
 
-Wheels cover Python 3.12 to 3.14 on Linux x86-64 and include the CUDA runtime, so you need
+Wheels cover Python 3.12 to 3.14 on Linux x86-64 and aarch64 and include the CUDA runtime, so you need
 only an NVIDIA GPU and driver ([Requirements](#requirements)). For anything else,
 [build from source](https://github.com/giorgioangel/brook/blob/v0.1.0/docs/USAGE.md#build-from-source).
 
@@ -157,9 +157,9 @@ geometry is close but not identical, mainly for two reasons:
 
 | Component | Requirement |
 | :--- | :--- |
-| OS | Linux x86-64 (glibc 2.28 or newer for the wheels). There are no macOS wheels, and Windows is untested. |
-| GPU | NVIDIA, compute capability 8.0 or newer (Ampere or later). Tested on an NVIDIA RTX 4090 (`sm_89`) and an NVIDIA H100 (`sm_90`). |
-| Driver | R545 or newer, or R570 or newer where the driver JIT-compiles the PTX (a GPU without machine code in the wheel). Tested with drivers R570 and R615. |
+| OS | Linux x86-64 or aarch64 (glibc 2.28 or newer for the wheels). There are no macOS wheels, and Windows is untested. |
+| GPU | NVIDIA, compute capability 8.0 or newer (Ampere or later). Tested on an NVIDIA RTX 4090 (`sm_89`), an NVIDIA H100 (`sm_90`) and an NVIDIA GB10 (DGX Spark, aarch64, compute capability 12.1, which runs the `sm_120` machine code). |
+| Driver | R545 or newer, or R570 or newer where the driver JIT-compiles the PTX (a GPU without machine code in the wheel). Tested with drivers R570, R580 and R615. |
 | Python | CPython 3.12, 3.13 or 3.14 for the wheels; Python 3.12 or newer for a source build. Dependencies: NumPy, osteoid, tqdm, packaging. |
 | CUDA | The wheels bundle the CUDA 12.8 runtime. A source build needs the NVIDIA CUDA Toolkit 12.3 or newer. |
 
