@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://pypi.org/project/brook-cu12/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/brook-cu12"></a>
+  <a href="https://pepy.tech/projects/brook-cu12"><img alt="Total PyPI downloads" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fapi.pepy.tech%2Fbadge%2Fbrook-cu12&amp;query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%5D%29%5Blast%28%29%5D%2Ftext%28%29&amp;label=PyPI%20downloads&amp;color=blue&amp;style=flat"></a>
   <a href="https://pypi.org/project/brook-cu12/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/brook-cu12"></a>
   <a href="https://github.com/giorgioangel/brook/releases"><img alt="GitHub release" src="https://img.shields.io/github/v/release/giorgioangel/brook"></a>
   <a href="https://github.com/giorgioangel/brook/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/giorgioangel/brook/actions/workflows/ci.yml/badge.svg"></a>
